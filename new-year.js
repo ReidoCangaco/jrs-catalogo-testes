@@ -2,6 +2,23 @@
 (() => {
   "use strict";
 
+  function addSparkles() {
+    const hero = document.getElementById("home");
+    if (!hero || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    for (let index = 0; index < 12; index += 1) {
+      const sparkle = document.createElement("span");
+      sparkle.className = "new-year-sparkle";
+      sparkle.setAttribute("aria-hidden", "true");
+      sparkle.textContent = index % 3 === 0 ? "✧" : "·";
+      sparkle.style.setProperty("--sparkle-left", `${(index * 37 + 8) % 96}%`);
+      sparkle.style.setProperty("--sparkle-top", `${12 + (index * 23) % 76}%`);
+      sparkle.style.setProperty("--sparkle-size", `${12 + index % 3 * 5}px`);
+      sparkle.style.setProperty("--sparkle-duration", `${2.2 + index % 4 * .45}s`);
+      sparkle.style.setProperty("--sparkle-delay", `${-index * .38}s`);
+      hero.appendChild(sparkle);
+    }
+  }
+
   function setupNewYearCountdown() {
     const countdown = document.getElementById("new-year-countdown");
     if (!countdown || countdown.dataset.initialized === "true") return;
@@ -43,6 +60,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     if (!document.body.classList.contains("new-year-theme")) return;
+    addSparkles();
     setupNewYearCountdown();
   });
 })();
