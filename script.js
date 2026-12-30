@@ -963,17 +963,21 @@
 
     list = list.sort((a, b) => {
       const featuredPriority = Number(isFeatured(b)) - Number(isFeatured(a));
+      const priceA = getProductPrice(a);
+      const priceB = getProductPrice(b);
 
       switch (sortBy) {
         case "menor-preco":
-          return getProductPrice(a).currentPrice - getProductPrice(b).currentPrice || featuredPriority;
+          return priceA.currentPrice - priceB.currentPrice || featuredPriority;
         case "maior-preco":
-          return getProductPrice(b).currentPrice - getProductPrice(a).currentPrice || featuredPriority;
+          return priceB.currentPrice - priceA.currentPrice || featuredPriority;
         case "mais-opcoes":
           return b.optionsCount - a.optionsCount || featuredPriority;
         case "relevancia":
         default:
-          return featuredPriority;
+          return Number(priceB.isPromotion) - Number(priceA.isPromotion)
+            || priceB.currentPrice - priceA.currentPrice
+            || featuredPriority;
       }
     });
 
@@ -1212,7 +1216,7 @@
     if (isCatalogPage) {
       const sortSelect = document.getElementById("sort-select");
       if (sortSelect) {
-        sortSelect.value = "maior-preco";
+        sortSelect.value = "relevancia";
       }
       applyCatalogFilters();
     }
