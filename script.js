@@ -852,7 +852,6 @@
     const title = document.getElementById("product-page-title");
     const description = document.getElementById("product-page-description");
     const puffs = document.getElementById("product-page-puffs");
-    const options = document.getElementById("product-page-options");
     const flavorCount = document.getElementById("product-page-flavor-count");
     const flavorPreview = document.getElementById("product-page-flavor-preview");
     const whatsapp = document.getElementById("product-page-whatsapp");
@@ -860,20 +859,14 @@
 
     if (!image || !badge || !title || !flavorPreview || !whatsapp) return;
 
-    const imageCard = document.querySelector(".product-image-card");
-    const accentColor = getAccentColor(product.accent);
-    if (imageCard && accentColor) imageCard.style.setProperty("--card-accent", accentColor);
-
     image.src = product.image;
-    image.alt = `${product.name} imagem do produto`;
-    badge.textContent = product.badge;
+    image.alt = product.name;
+    badge.innerHTML = renderCatalogBadge(product.badge);
     title.textContent = product.name;
-    const breadcrumb = document.getElementById("product-page-breadcrumb");
-    if (breadcrumb) breadcrumb.textContent = product.name;
     description.textContent = product.description;
     puffs.textContent = product.puffs;
-    options.textContent = `${product.optionsCount} sabores disponíveis`;
-    flavorCount.textContent = `${product.optionsCount} sabores`;
+    const count = product.flavors.length;
+    flavorCount.textContent = count === 1 ? "1 opção" : `${count} opções`;
     const { currentPrice, originalPrice, isPromotion } = getProductPrice(product);
     document.getElementById("product-page-price").textContent = currency.format(currentPrice);
     const oldPrice = document.getElementById("product-page-old-price");
@@ -888,27 +881,37 @@
     const renderFlavorChips = (flavors) =>
       flavors
         .map(
-          (flavor) => `<button type="button" class="flavor-chip${flavor === selectedFlavor ? " selected" : ""}" data-flavor="${flavor}">${flavor}</button>`
+          (flavor) => {
+            const selected = flavor === selectedFlavor;
+            return `<button type="button" class="flavor-chip${selected ? " selected" : ""}" data-flavor="${flavor}" aria-pressed="${selected}">${flavor}</button>`;
+          }
         )
         .join("");
 
     const setSelectedFlavor = (flavor) => {
       selectedFlavor = flavor;
       flavorPreview.querySelectorAll(".flavor-chip").forEach((chip) => {
-        chip.classList.toggle("selected", chip.dataset.flavor === flavor);
+        const selected = chip.dataset.flavor === flavor;
+        chip.classList.toggle("selected", selected);
+        chip.setAttribute("aria-pressed", String(selected));
       });
       updateWhatsappLink();
     };
 
-    const showPreview = (showAll) => {
-      const flavors = showAll ? product.flavors : product.flavors.slice(0, 8);
+    const previewLimit = 8;
+    let expanded = false;
+    const showPreview = () => {
+      const flavors = expanded ? product.flavors : product.flavors.slice(0, previewLimit);
+      if (!expanded && selectedFlavor && !flavors.includes(selectedFlavor)) {
+        flavors[flavors.length - 1] = selectedFlavor;
+      }
       flavorPreview.innerHTML = renderFlavorChips(flavors);
-      toggleButton.textContent = showAll ? "Mostrar menos" : "Ver todos os sabores ▾";
-      toggleButton.dataset.expanded = String(showAll);
+      toggleButton.textContent = expanded ? "Mostrar menos" : "Ver todos os sabores";
+      toggleButton.setAttribute("aria-expanded", String(expanded));
     };
 
-    toggleButton.hidden = product.flavors.length <= 8;
-    showPreview(false);
+    toggleButton.hidden = count <= previewLimit;
+    showPreview();
     updateWhatsappLink();
 
     flavorPreview.addEventListener("click", (event) => {
@@ -920,8 +923,8 @@
     });
 
     toggleButton.onclick = () => {
-      const expanded = toggleButton.dataset.expanded === "true";
-      showPreview(!expanded);
+      expanded = !expanded;
+      showPreview();
     };
   }
 
@@ -1041,8 +1044,6 @@
       ".differentials li",
       ".contact-card",
       ".toolbar",
-      ".product-image-card",
-      ".product-page-content",
     ];
     document.querySelectorAll(selectors.join(",")).forEach((el, i) => {
       el.classList.add("reveal");

@@ -41,10 +41,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10" />
-  <link rel="stylesheet" href="new-year.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
-<body class="new-year-theme" data-page="product">
+<body class="product-page" data-page="product">
   <header class="site-header" id="topo">
     <div class="header-inner">
       <a href="index.html#home" class="logo" aria-label="JRS PUFFS — início">
@@ -70,51 +69,33 @@
     <section class="section product-page-section">
       <div class="container product-page-main" id="product-page-main">
         <a href="index.html#catalogo" class="product-page-back">← Voltar ao catálogo</a>
-        <div class="product-page-breadcrumbs" aria-label="Navegação estrutural">
-          <a href="index.html#catalogo">Catálogo</a>
-          <span aria-hidden="true">/</span>
-          <span id="product-page-breadcrumb">Produto</span>
-        </div>
         <div class="product-page-grid">
-          <div class="product-image-card">
-            <span class="product-image-kicker">JRS PUFFS</span>
-            <img id="product-page-image" src="" alt="Produto" />
-            <p class="product-image-caption">Produto original e lacrado</p>
-          </div>
           <div class="product-page-content">
-            <div class="product-page-heading">
-              <span class="detail-badge" id="product-page-badge"></span>
-              <span class="product-page-label">Disponível para pedido</span>
-            </div>
-            <h1 id="product-page-title">Nome do produto</h1>
-            <div class="product-page-price">
-              <span class="price-new" id="product-page-price"></span>
-              <span class="price-old" id="product-page-old-price"></span>
-            </div>
-            <p class="detail-description" id="product-page-description"></p>
-            <div class="detail-meta product-page-meta">
-              <span id="product-page-puffs"></span>
-              <span id="product-page-options"></span>
-            </div>
-            <div class="detail-flavors product-page-flavors">
-              <div class="flavors-header">
-                <div>
-                  <p class="detail-section-label">Escolha seu sabor</p>
-                  <h3>Sabores disponíveis</h3>
-                </div>
-                <span id="product-page-flavor-count"></span>
+            <div class="product-summary">
+              <div class="product-badge-slot" id="product-page-badge"></div>
+              <h1 id="product-page-title">Produto</h1>
+              <div class="product-page-price">
+                <span id="product-page-price"></span>
+                <s id="product-page-old-price" hidden></s>
               </div>
-              <div class="detail-flavor-preview" id="product-page-flavor-preview"></div>
-              <button type="button" class="btn btn-outline btn-small" id="product-toggle-flavors">Ver todos os sabores ▾</button>
+              <p class="product-spec" id="product-page-puffs"></p>
             </div>
-            <div class="product-page-actions">
-              <a class="btn btn-whatsapp btn-large" id="product-page-whatsapp" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-              <p class="product-order-note"></p>
+            <div class="product-details">
+              <p class="detail-description" id="product-page-description"></p>
+              <section class="detail-flavors" aria-labelledby="product-flavors-title">
+                <div class="flavors-header">
+                  <h2 id="product-flavors-title">Sabores</h2>
+                  <span id="product-page-flavor-count"></span>
+                </div>
+                <div class="detail-flavor-preview" id="product-page-flavor-preview"></div>
+                <button type="button" class="flavor-toggle" id="product-toggle-flavors"
+                  aria-controls="product-page-flavor-preview" aria-expanded="false" hidden>Ver todos os sabores</button>
+              </section>
+              <a class="btn btn-primary product-contact" id="product-page-whatsapp" target="_blank" rel="noopener">Chamar no WhatsApp</a>
             </div>
-            <div class="product-trust-strip" aria-label="Garantias da JRS PUFFS">
-              <span><strong>01</strong> Produto lacrado</span>
-              <span><strong>02</strong> Resposta rápida</span>
-            </div>
+          </div>
+          <div class="product-image-card">
+            <img id="product-page-image" alt="" />
           </div>
         </div>
       </div>
@@ -140,7 +121,6 @@
     <p class="copyright">© <span id="year"></span> JRS PUFFS. Todos os direitos reservados.</p>
   </footer>
 
-  <script src="script.js?v=10"></script>
-  <script src="new-year.js?v=2"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
