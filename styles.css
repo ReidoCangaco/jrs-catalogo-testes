@@ -968,6 +968,43 @@ button { font-family: inherit; cursor: pointer; }
   .catalog-page .nav-toggle { margin-left: auto; }
   .intro-grid { grid-template-columns: minmax(0, 1fr) minmax(82px, 30%); }
   .intro-logo { width: min(100%, 160px); }
+  .catalog-page .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .catalog-page .search-box {
+    min-width: 0;
+    min-height: 44px;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .catalog-page .icon-search { width: 15px; height: 15px; }
+  .catalog-page .search-box input {
+    min-width: 0;
+    min-height: 42px;
+    padding: 0;
+    font-size: 16px;
+  }
+  .catalog-page .sort-box { position: relative; }
+  .catalog-page .sort-box span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .catalog-page .sort-box select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .catalog-page .toolbar { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {
@@ -975,9 +1012,6 @@ button { font-family: inherit; cursor: pointer; }
   .intro-grid { grid-template-areas: "copy logo" "countdown countdown"; }
   .intro-copy h1 { font-size: clamp(2.5rem, 10.5vw, 3.65rem); }
   .intro-copy p { font-size: .9rem; margin: 10px 0 14px; }
-  .catalog-page .sort-box { flex-direction: row; align-items: center; }
-  .catalog-page .sort-box span { white-space: nowrap; }
-  .catalog-page .sort-box select { min-width: 0; }
   .catalog-page .product-grid { gap: 10px; }
   .catalog-page .product-card { padding: 8px; }
 }
