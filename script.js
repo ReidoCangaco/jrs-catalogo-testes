@@ -796,13 +796,15 @@
   /* --------------------------------------------------------------------
      4. RENDERIZAÇÃO
      -------------------------------------------------------------------- */
-  const isFeatured = (product) => product.featured === true || product.badge === "Promoção";
+  const hasPromotionBadge = (product) => product.badge === "Promoção";
+  const isFeatured = (product) => product.featured === true || hasPromotionBadge(product);
 
   function productCardHTML(product) {
     const productPageLink = `produto.html?id=${encodeURIComponent(product.id)}`;
     const badgeClass = isFeatured(product) ? "oferta" : "";
-    const promotionClass = product.badge === "Promoção" ? " promocao" : "";
-    const badgeText = product.badge === "Promoção" ? "🔥 PROMOÇÃO" : product.badge;
+    const isPromotion = hasPromotionBadge(product);
+    const promotionClass = isPromotion ? " promocao" : "";
+    const badgeText = isPromotion ? "🔥 PROMOÇÃO" : product.badge;
     const accentColor = getAccentColor(product.accent);
     // --card-accent alimenta tanto o glow quanto a cor do badge via CSS (herança de custom property)
     const cardStyle = accentColor ? ` style="--card-accent:${accentColor}"` : "";
@@ -963,21 +965,18 @@
 
     list = list.sort((a, b) => {
       const featuredPriority = Number(isFeatured(b)) - Number(isFeatured(a));
-      const priceA = getProductPrice(a);
-      const priceB = getProductPrice(b);
-
       switch (sortBy) {
         case "menor-preco":
-          return priceA.currentPrice - priceB.currentPrice || featuredPriority;
+          return getProductPrice(a).currentPrice - getProductPrice(b).currentPrice || featuredPriority;
         case "maior-preco":
-          return priceB.currentPrice - priceA.currentPrice || featuredPriority;
+          return Number(hasPromotionBadge(b)) - Number(hasPromotionBadge(a))
+            || getProductPrice(b).currentPrice - getProductPrice(a).currentPrice
+            || featuredPriority;
         case "mais-opcoes":
           return b.optionsCount - a.optionsCount || featuredPriority;
         case "relevancia":
         default:
-          return Number(priceB.isPromotion) - Number(priceA.isPromotion)
-            || priceB.currentPrice - priceA.currentPrice
-            || featuredPriority;
+          return featuredPriority;
       }
     });
 
@@ -1216,7 +1215,7 @@
     if (isCatalogPage) {
       const sortSelect = document.getElementById("sort-select");
       if (sortSelect) {
-        sortSelect.value = "relevancia";
+        sortSelect.value = "maior-preco";
       }
       applyCatalogFilters();
     }
