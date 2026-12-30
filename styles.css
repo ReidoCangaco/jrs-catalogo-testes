@@ -821,10 +821,13 @@ button { font-family: inherit; cursor: pointer; }
 }
 .intro-copy { grid-area: copy; }
 .intro-copy h1 {
-  font-size: clamp(3.25rem, 8.5vw, 7.5rem);
-  line-height: .98;
-  letter-spacing: -.055em;
+  font-family: var(--font-body);
+  font-size: clamp(3.25rem, 7.8vw, 6.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.06em;
 }
+.intro-copy h1 span { color: var(--brand-soft); font-weight: 600; }
 .intro-copy p { color: var(--text-muted); margin: 14px 0 22px; }
 .intro-copy .btn { border-radius: 8px; box-shadow: none; gap: 14px; }
 .intro-copy .btn:hover { box-shadow: none; }
@@ -981,7 +984,7 @@ button { font-family: inherit; cursor: pointer; }
 @media (max-width: 560px) {
   .intro-section { padding: 28px 0 22px; }
   .intro-grid { grid-template-areas: "copy logo" "countdown countdown"; }
-  .intro-copy h1 { font-size: clamp(2.5rem, 10.5vw, 3.65rem); }
+  .intro-copy h1 { font-size: clamp(2rem, 10vw, 3.5rem); }
   .intro-copy p { font-size: .9rem; margin: 10px 0 14px; }
   .catalog-page .product-grid { gap: 10px; }
   .catalog-page .product-card { padding: 8px; }
