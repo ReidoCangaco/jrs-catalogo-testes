@@ -779,19 +779,34 @@
      -------------------------------------------------------------------- */
   const isFeatured = (product) => product.featured === true || product.badge === "Promoção";
 
+  const catalogBadges = {
+    "ultimas unidades": { tone: "stock", label: "Últimas unidades", icon: "!" },
+    "mais vendido": { tone: "popular", label: "Mais vendido", icon: "★" },
+    "mais vendidos": { tone: "popular", label: "Mais vendidos", icon: "★" },
+    promocao: { tone: "sale", label: "Promoção", icon: "%" },
+    novidade: { tone: "new", label: "Novidade", icon: "+" },
+  };
+
+  function renderCatalogBadge(label) {
+    if (!label?.trim()) return "";
+    const key = label.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+    const badge = catalogBadges[key] ?? { tone: "neutral", label, icon: "" };
+    const icon = badge.icon
+      ? `<span class="card-badge-icon" aria-hidden="true">${badge.icon}</span>`
+      : "";
+    return `<span class="card-badge card-badge--${badge.tone}">${icon}<span>${badge.label}</span></span>`;
+  }
+
   function productCardHTML(product) {
     const productPageLink = `produto.html?id=${encodeURIComponent(product.id)}`;
-    const badgeClass = isFeatured(product) ? "oferta" : "";
     const promotionClass = product.badge === "Promoção" ? " promocao" : "";
-    const badgeText = product.badge === "Promoção" ? "🔥 PROMOÇÃO" : product.badge;
     const accentColor = getAccentColor(product.accent);
-    // --card-accent alimenta tanto o glow quanto a cor do badge via CSS (herança de custom property)
     const cardStyle = accentColor ? ` style="--card-accent:${accentColor}"` : "";
     return `
       <article class="product-card${promotionClass} reveal" data-id="${product.id}"${cardStyle}>
-        <span class="card-badge ${badgeClass}${promotionClass}">${badgeText}</span>
         <div class="card-media">
           <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async" />
+          ${renderCatalogBadge(product.badge)}
         </div>
         <div class="card-body">
           <h3 class="card-title">${product.name}</h3>

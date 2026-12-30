@@ -370,20 +370,32 @@ button { font-family: inherit; cursor: pointer; }
 
 .card-badge {
   position: absolute;
-  top: 14px; left: 14px;
-  background: var(--card-accent);
-  color: var(--brand-ink);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: var(--radius-organic-2);
+  inset: 7px auto auto 7px;
+  max-width: calc(100% - 14px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e3e8e9;
+  color: #151819;
+  font: 800 clamp(.6875rem, 1.15vw, .8125rem)/1.15 var(--font-body);
+  padding: 5px 7px;
+  border: 1px solid rgba(0, 0, 0, .15);
+  border-radius: 6px;
   z-index: 2;
-  transform: rotate(-4deg);
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
 }
-.card-badge:empty { display: none; }
-.card-badge.oferta { box-shadow: 0 8px 20px -6px var(--card-accent); }
-.card-badge.promocao { background: var(--warm); color: var(--white); box-shadow: 0 8px 18px -8px var(--warm); }
+.card-badge-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .12);
+}
+.card-badge--stock { background: #ff9b8f; }
+.card-badge--popular { background: #73e7d8; }
+.card-badge--sale { background: #ffda70; }
+.card-badge--new { background: #cbd8ff; }
 
 .card-media {
   position: relative;
@@ -921,16 +933,6 @@ button { font-family: inherit; cursor: pointer; }
 .catalog-page .card-media img {
   object-fit: contain;
   transform: none;
-}
-.catalog-page .card-badge {
-  top: 16px;
-  left: 16px;
-  padding: 4px 7px;
-  border-radius: 4px;
-  transform: none;
-  box-shadow: none;
-  background: var(--bg);
-  color: var(--text);
 }
 .catalog-page .card-title {
   font-family: var(--font-body);
