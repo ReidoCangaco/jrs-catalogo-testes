@@ -1018,8 +1018,39 @@ body.hero-scroll-story-ready .catalog-section .section-heading p {
   .nav-link { display: block; padding: 15px 16px; font-size: 1.02rem; }
   .nav-toggle { display: flex; }
   .header-cta { display: none; }
-  .toolbar { grid-template-columns: 1fr; }
-  .search-box { min-width: 160px; }
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 12px;
+  }
+  .search-box {
+    min-height: 44px;
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .icon-search { width: 15px; height: 15px; }
+  .search-box input {
+    min-width: 0;
+    min-height: 42px;
+    padding: 0;
+    font-size: 16px;
+  }
+  .sort-box { position: relative; }
+  .sort-box > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sort-box select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 16px;
+  }
   .campaign-banner { align-items: flex-start; gap: 12px; padding: 14px; }
   .campaign-banner-link { align-self: center; font-size: 0.78rem; }
   .section { padding: 64px 0; }
@@ -1053,9 +1084,6 @@ body.hero-scroll-story-ready .catalog-section .section-heading p {
 
 @media (max-width: 560px) {
   .section { padding: 56px 0; }
-  .toolbar { padding: 14px; }
-  .sort-box { width: 100%; flex-direction: column; align-items: stretch; gap: 6px; }
-  .sort-box select { width: 100%; padding: 11px 14px; }
   .campaign-banner { display: grid; grid-template-columns: auto 1fr; }
   .campaign-banner-link { grid-column: 2; margin-left: 0; justify-self: start; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -1076,6 +1104,10 @@ body.hero-scroll-story-ready .catalog-section .section-heading p {
   .product-image-caption { right: 14px; bottom: 14px; font-size: 0.62rem; }
   .product-page-meta, .detail-meta { flex-direction: column; align-items: flex-start; gap: 8px; }
   .product-page-price { flex-wrap: wrap; }
+}
+
+@media (max-width: 359px) {
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
